@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-slate-800 p-6 rounded-xl shadow-lg mb-6">
+    <h2 class="text-2xl font-bold mb-2">📊 Dashboard</h2>
+    <p class="text-lg">📦 Ingredientes em risco: <span class="font-bold text-red-400">{{ total_estoque_baixo }}</span></p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-6">
+    <div class="bg-slate-800 p-6 rounded-xl shadow-lg">
+        <h2 class="text-2xl font-bold mb-4">📦 Estoque</h2>
+        <ul class="space-y-3">
+            {% for ing in ingredientes %}
+                {% set baixo = estoque_baixo(ing) %}
+                <li class="flex justify-between items-center bg-slate-700 p-3 rounded-lg {{ 'border-l-4 border-red-500' if baixo else 'border-l-4 border-green-500' }}">
+                    <div>
+                        <span class="font-bold">{{ ing.nome }}</span> 
+                        <span class="text-slate-300">({{ ing.quantidade }} {{ ing.unidade }})</span>
+                        {% if baixo %} <span class="text-red-400 text-sm ml-2">⚠️ Baixo!</span> {% endif %}
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="/editar/{{ ing.id }}" class="bg-sky-600 hover:bg-sky-500 px-3 py-1 rounded text-sm">✏️</a>
+                        <a href="/remover/{{ ing.id }}" class="bg-red-600 hover:bg-red-500 px-3 py-1 rounded text-sm">❌</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="bg-slate-800 p-6 rounded-xl shadow-lg">
+        <h2 class="text-2xl font-bold mb-4">Adicionar Ingrediente</h2>
+        <form method="post" class="space-y-4">
+            <div>
+                <label class="block text-sm text-slate-400">Nome:</label>
+                <input name="nome" type="text" class="w-full p-2 rounded bg-slate-700 border-none outline-none focus:ring-2 focus:ring-sky-500">
+            </div>
+            <div class="flex gap-2">
+                <div class="w-2/3">
+                    <label class="block text-sm text-slate-400">Qtd:</label>
+                    <input type="number" step="any" name="quantidade" class="w-full p-2 rounded bg-slate-700 border-none outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+                <div class="w-1/3">
+                    <label class="block text-sm text-slate-400">Unid:</label>
+                    <select name="unidade" class="w-full p-2 rounded bg-slate-700 border-none outline-none focus:ring-2 focus:ring-sky-500">
+                        <option value="g">g</option>
+                        <option value="kg">kg</option>
+                        <option value="un">un</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm text-slate-400">Preço Pago (R$):</label>
+                <input type="number" step="any" name="preco" class="w-full p-2 rounded bg-slate-700 border-none outline-none focus:ring-2 focus:ring-sky-500">
+            </div>
+            <button class="w-full bg-green-500 hover:bg-green-400 text-white font-bold py-2 px-4 rounded transition">Adicionar ao Estoque</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

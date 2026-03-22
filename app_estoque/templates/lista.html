@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-slate-800 p-8 rounded-xl shadow-lg max-w-2xl mx-auto">
+    <h2 class="text-3xl font-bold mb-2 flex items-center gap-3">🛒 Lista de Compras</h2>
+    <p class="text-slate-400 mb-6">Gerada automaticamente com base no seu estoque baixo.</p>
+
+    {% if itens|length == 0 %}
+        <div class="bg-slate-700 p-6 rounded-lg text-center">
+            <p class="text-emerald-400 font-bold text-xl">🎉 Estoque perfeito!</p>
+            <p class="text-slate-300 mt-2">Você não precisa comprar nada no momento.</p>
+        </div>
+    {% else %}
+        <div class="bg-white p-6 rounded-lg shadow-inner text-slate-800" id="lista-imprimir">
+            <h3 class="font-bold text-xl border-b-2 border-slate-200 pb-2 mb-4">Comprar hoje:</h3>
+            <ul class="space-y-3">
+                {% for item in itens %}
+                    <li class="flex justify-between items-center text-lg border-b border-slate-100 pb-2">
+                        <span class="font-semibold">{{ item.nome }}</span>
+                        <span class="text-slate-500 text-sm">(Atual: {{ item.quantidade }} {{ item.unidade }})</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <div class="mt-6 flex gap-4">
+            <button onclick="window.print()" class="flex-1 bg-sky-500 hover:bg-sky-400 text-white font-bold py-3 px-4 rounded transition text-center">🖨️ Imprimir Lista</button>
+        </div>
+    {% endif %}
+    
+    <a href="/" class="block mt-6 text-slate-400 hover:text-white transition text-center">⬅️ Voltar ao Estoque</a>
+</div>
+
+<style>
+    /* Esconde os menus e o fundo escuro na hora de imprimir */
+    @media print {
+        body { background: white !important; color: black !important; padding: 0 !important; }
+        .bg-slate-800, .bg-slate-900 { background: white !important; box-shadow: none !important; }
+        a, button, h1, .bg-slate-800 > div:first-child { display: none !important; }
+        #lista-imprimir { box-shadow: none; padding: 0; }
+    }
+</style>
+{% endblock %}

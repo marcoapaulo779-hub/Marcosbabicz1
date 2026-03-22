@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - KitchenFlow PRO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white font-sans antialiased h-screen flex items-center justify-center relative">
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none">
+                {% for category, message in messages %}
+                    <div class="p-4 rounded-lg shadow-2xl font-bold bg-{% if category == 'error' %}red{% else %}green{% endif %}-500 text-white">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="bg-slate-800 p-10 rounded-xl shadow-2xl max-w-md w-full border border-slate-700">
+        <h1 class="text-3xl font-bold mb-2 text-sky-400 text-center">🚀 Nova Empresa</h1>
+        <p class="text-center text-slate-400 mb-8">Crie seu sistema de controle</p>
+
+        <form method="post" class="space-y-4">
+            <div>
+                <label class="block text-sm font-semibold text-slate-300 mb-1">Nome da sua Empresa (ou Projeto):</label>
+                <input type="text" name="nome_empresa" required class="w-full p-3 rounded-lg bg-slate-700 border border-slate-600 outline-none focus:ring-2 focus:ring-sky-500 placeholder-slate-500" placeholder="Ex: Burguer do João">
+            </div>
+            <hr class="border-slate-600 my-4">
+            <div>
+                <label class="block text-sm font-semibold text-slate-300 mb-1">Seu Nome de Usuário:</label>
+                <input type="text" name="username" required class="w-full p-3 rounded-lg bg-slate-700 border border-slate-600 outline-none focus:ring-2 focus:ring-sky-500 placeholder-slate-500" placeholder="Ex: joao.admin">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-slate-300 mb-1">Senha Segura:</label>
+                <input type="password" name="senha" required class="w-full p-3 rounded-lg bg-slate-700 border border-slate-600 outline-none focus:ring-2 focus:ring-sky-500">
+            </div>
+            
+            <button class="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-3 px-4 rounded-lg transition mt-4">
+                Criar Sistema
+            </button>
+        </form>
+        
+        <p class="text-center mt-6 text-slate-400 text-sm">
+            Já tem uma conta? <a href="/login" class="text-sky-400 hover:underline">Faça Login</a>
+        </p>
+    </div>
+</body>
+</html>

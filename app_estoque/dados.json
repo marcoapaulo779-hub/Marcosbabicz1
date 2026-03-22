@@ -1,0 +1,1 @@
+{"ingredientes": [{"nome": "pao", "quantidade": 100.0, "unidade": "un", "preco": 10.0, "custo_unitario": 1.0}, {"nome": "carne", "quantidade": 700.0, "unidade": "kg", "preco": 30.0, "custo_unitario": 0.03}], "pratos": [{"nome": "hamburguer", "ingredientes": {"pao": 1.0, "carne": 155.0}, "preco_venda": 20.0}]}

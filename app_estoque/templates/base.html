@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KitchenFlow PRO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Animação suave para os avisos */
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: translateY(0); }
+            80% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-20px); }
+        }
+        .toast-animate { animation: fadeOut 4s forwards; }
+    </style>
+</head>
+<body class="bg-slate-900 text-white font-sans antialiased p-6 relative">
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none">
+                {% for category, message in messages %}
+                    <div class="p-4 rounded-lg shadow-2xl font-bold toast-animate
+                        {% if category == 'error' %} bg-red-500 text-white 
+                        {% else %} bg-green-500 text-white {% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-bold mb-6 text-orange-500">🔥 KitchenFlow PRO</h1>
+        
+        <div class="bg-slate-800 p-4 rounded-xl shadow-lg mb-6 flex gap-6 items-center flex-wrap">
+            <h2 class="font-bold text-xl text-slate-400">🧭 Menu:</h2>
+            <a href="/" class="text-sky-400 hover:text-sky-300 font-semibold transition">📦 Estoque</a>
+            <a href="/pratos" class="text-sky-400 hover:text-sky-300 font-semibold transition">🍔 Pratos</a>
+            
+            <div class="ml-auto flex gap-4 items-center">
+                <a href="/catalogo" class="text-purple-400 hover:text-purple-300 font-bold transition flex items-center gap-2">📖 Catálogo</a>
+                <a href="/lista-compras" class="text-emerald-400 hover:text-emerald-300 font-bold transition flex items-center gap-2">🛒 Lista de Compras</a>
+                <span class="text-slate-600">|</span>
+                <a href="/logout" class="text-red-400 hover:text-red-300 font-bold transition flex items-center gap-1">🚪 Sair</a>
+            </div>
+        </div>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
